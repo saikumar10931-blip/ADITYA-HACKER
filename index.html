@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020703">
+  <meta name="description" content="ADITYA HACKER — student and employee photo lookup terminal.">
+  <title>ADITYA HACKER // PHOTO TERMINAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Aditya Hacker home">
+        <span class="brand-mark">[A]</span>
+        <span>ADITYA<span class="brand-accent">HACKER</span></span>
+      </a>
+      <div class="system-status"><span class="status-dot"></span> SYSTEM ONLINE <span class="status-divider">//</span> SECURE TERMINAL</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse-dot"></span> ADITYA NETWORK / PHOTO DATABASE</div>
+        <h1>ACCESS THE <span>DATABASE</span></h1>
+        <p class="hero-copy">IDENTITY LOOKUP TERMINAL <span class="cursor">_</span></p>
+      </section>
+
+      <section class="terminal" aria-label="Photo lookup terminal">
+        <div class="terminal-bar">
+          <div class="window-controls"><i></i><i></i><i></i></div>
+          <span class="terminal-caption">root@aditya-hacker: ~/photo-directory</span>
+          <span class="terminal-live">LIVE</span>
+        </div>
+        <div class="terminal-content">
+          <div class="boot-lines" aria-live="polite">
+            <p><span class="prompt">root@aditya:~$</span> initialize_photo_directory</p>
+            <p class="boot-success">[ OK ] CONNECTION ESTABLISHED</p>
+            <p class="boot-muted">[ INFO ] Select a database and enter an ID to continue.</p>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Choose lookup mode">
+            <button class="mode-button active" id="btnStudentMode" type="button" role="tab" aria-selected="true" aria-controls="studentSection"><span>01</span> STUDENT MODE</button>
+            <button class="mode-button" id="btnEmployeeMode" type="button" role="tab" aria-selected="false" aria-controls="employeeSection"><span>02</span> EMPLOYEE MODE</button>
+          </div>
+
+          <section class="lookup-panel active" id="studentSection" role="tabpanel" aria-labelledby="btnStudentMode">
+            <div class="command-line"><span class="prompt">root@aditya:~$</span> search --database students</div>
+            <form id="studentForm" class="search-form">
+              <label for="studentPinInput">STUDENT PIN / ROLL NUMBER</label>
+              <div class="input-row">
+                <span class="input-prefix">&gt;_</span>
+                <input id="studentPinInput" type="text" placeholder="ENTER STUDENT PIN..." autocomplete="off" spellcheck="false" required maxlength="40">
+                <button class="search-button" type="submit">EXECUTE <span>↵</span></button>
+              </div>
+            </form>
+            <div class="result-area" id="studentResultArea" aria-live="polite">
+              <div class="idle-state"><span class="idle-icon">[ _ ]</span><p>AWAITING STUDENT IDENTIFIER</p><small>ENTER A VALID PIN TO RETRIEVE PHOTO</small></div>
+            </div>
+          </section>
+
+          <section class="lookup-panel" id="employeeSection" role="tabpanel" aria-labelledby="btnEmployeeMode" hidden>
+            <div class="command-line"><span class="prompt">root@aditya:~$</span> search --database employees</div>
+            <form id="employeeForm" class="search-form">
+              <label for="employeeIdInput">EMPLOYEE ID</label>
+              <div class="input-row">
+                <span class="input-prefix">&gt;_</span>
+                <input id="employeeIdInput" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="ENTER EMPLOYEE ID..." autocomplete="off" required>
+                <button class="search-button" type="submit">EXECUTE <span>↵</span></button>
+              </div>
+              <small class="input-hint">VALID ID RANGE: 1 — 10000</small>
+            </form>
+            <div class="result-area" id="employeeResultArea" aria-live="polite">
+              <div class="idle-state"><span class="idle-icon">[ _ ]</span><p>AWAITING EMPLOYEE IDENTIFIER</p><small>ENTER AN EMPLOYEE ID TO RETRIEVE PHOTO</small></div>
+            </div>
+          </section>
+        </div>
+        <div class="terminal-footer"><span>ADITYA HACKER TERMINAL</span><span>STATUS: <b>READY</b></span><span>BUILD 2026.12</span></div>
+      </section>
+
+      <footer class="page-footer"><span>/* ACCESS THE DIRECTORY RESPONSIBLY */</span><span>© ADITYA HACKER</span></footer>
+    </main>
+  </div>
+
+  <div class="lightbox hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Expanded photo">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
+    <div class="lightbox-frame"><img id="lightboxImg" alt="Expanded directory photo"><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  </div>
+</body>
+</html>
